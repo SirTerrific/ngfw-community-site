@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGFW Community — Pare-feu réseau libre sur Debian 13 (Trixie)</title>
+  <meta name="description" content="Fork communautaire libre (GPLv2) d'Untangle / NG Firewall basé sur Debian 13 (Trixie), sans serveur Arista, sans licence ni composant cloud propriétaire." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-horizontal-dark.svg" alt="NGFW Community" />
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a class="active" href="index.html">Présentation</a>
+        <a href="#applications">Applications</a>
+        <a href="#differences">Fork libre</a>
+        <a href="docs.html">Documentation</a>
+        <a class="btn btn-primary" href="#telecharger">Télécharger l'ISO</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">GPLv2 · Debian 13 (Trixie) · 100 % local</span>
+        <h1>Le pare-feu réseau modulaire, libre et sans dépendance cloud</h1>
+        <p>
+          <strong>NGFW Community</strong> reprend l'architecture à applications modulaires d'Untangle / NG Firewall
+          sur Debian 13 (Trixie). Toutes les fonctions de sécurité, filtrage, routage, VPN et rapports
+          tournent localement — sans compte Arista, sans licence commerciale et sans télémétrie.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#telecharger">Télécharger l'ISO amd64</a>
+          <a class="btn btn-secondary" href="docs.html">Lire la documentation</a>
+          <a class="btn btn-secondary" href="https://github.com/SirTerrific/untangle-community-src" target="_blank" rel="noopener">Code source (GitHub)</a>
+        </div>
+        <div class="hero-meta">
+          <span>Architecture : <code>amd64</code></span>
+          <span>Noyau : <code>Linux 6.12</code></span>
+          <span>Installation hors-ligne : <code>~1,51 Gio</code> (944 paquets)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <h2>Architecture modulaire à pipeline virtuel</h2>
+        <p class="section-lead">
+          Inspirée de la conception historique d'Untangle NG Firewall : chaque application inspecte
+          simultanément le trafic réseau dans un pipeline virtuel, avec visibilité jusqu'à la couche 7
+          et gestion par politiques.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <span class="cat-tag">Passerelle</span>
+            <h3>Inspection par pipeline virtuel</h3>
+            <p>Les modules s'enchaînent sur une même session (Firewall, IPS, Web Filter, Application Control, SSL Inspector) sans doubler le routage.</p>
+          </div>
+          <div class="card">
+            <span class="cat-tag">Administration</span>
+            <h3>Tableau de bord &amp; Kiosk local</h3>
+            <p>Interface web ExtJS complète avec widgets temps réel, assistant de démarrage local et console kiosk XFCE intégrée.</p>
+          </div>
+          <div class="card">
+            <span class="cat-tag">Observabilité</span>
+            <h3>Rapports intégrés</h3>
+            <p>Journalisation en base locale PostgreSQL et exploration détaillée par hôte, utilisateur ou session, sans serveur externe requis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="applications">
+      <div class="container">
+        <h2>Applications incluses</h2>
+        <p class="section-lead">
+          Regroupées selon les 4 familles fonctionnelles documentées pour NG Firewall,
+          avec moteurs libres et sources de données ouvertes.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="cat-tag">Protect · Sécurité</span>
+            <h3>Protection de la passerelle</h3>
+            <ul>
+              <li><strong>Firewall</strong> : filtrage d'état couche 3/4 (Pass, Block, Flag).</li>
+              <li><strong>Intrusion Prevention (IPS)</strong> : moteur <strong>Suricata</strong> avec règles libres <em>Emerging Threats Open</em>, OISF TrafficID, Stamus et tgreen.</li>
+              <li><strong>Virus Blocker</strong> : analyse antivirus des flux HTTP, FTP, SMTP et POP3 (moteur libre ClamAV).</li>
+              <li><strong>Threat Prevention</strong> : réputation IP/domaines locale (<code>CommunityThreatDb</code>).</li>
+              <li><strong>Phish Blocker</strong> : filtrage anti-hameçonnage sur le courrier.</li>
+              <li><strong>Dynamic Blocklists</strong> : blocage automatique à partir de listes IP dynamiques.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="cat-tag">Filter · Contrôle de contenu</span>
+            <h3>Filtrage web, applicatif et messagerie</h3>
+            <ul>
+              <li><strong>Web Filter</strong> : catégorisation locale (<code>CommunityCategoryDb</code>) via <strong>UT1</strong>, <strong>IPFire DBL</strong> (CC BY-SA 4.0) et <strong>Wikidata</strong> (CC0).</li>
+              <li><strong>Web Monitor</strong> : journalisation passive du trafic web sans blocage.</li>
+              <li><strong>Application Control &amp; Lite</strong> : identification couche 7 via le classifieur libre <strong>nDPI 6.0</strong> (<code>untangle-classd-ndpi</code>).</li>
+              <li><strong>SSL Inspector</strong> : déchiffrement TLS contrôlé pour permettre l'inspection en aval.</li>
+              <li><strong>Spam Blocker</strong> : filtrage anti-spam de passerelle.</li>
+              <li><strong>Ad Blocker</strong> : blocage des publicités et malvertising.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="cat-tag">Perform · Performance</span>
+            <h3>Optimisation et continuité WAN</h3>
+            <ul>
+              <li><strong>Bandwidth Control</strong> : priorisation QoS des flux critiques (VoIP, visioconférence, métier).</li>
+              <li><strong>WAN Balancer</strong> : répartition de charge sur plusieurs liaisons Internet.</li>
+              <li><strong>WAN Failover</strong> : basculement automatique en cas de panne opérateur (test DNS <code>debian.org</code>).</li>
+              <li><strong>Web Cache</strong> : mise en cache HTTP locale pour économiser la bande passante.</li>
+              <li><strong>Policy Manager &amp; Shield</strong> : politiques différenciées et protection contre les rafales/DoS.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="cat-tag">Connect · Accès &amp; VPN</span>
+            <h3>Connectivité distante et inter-sites</h3>
+            <ul>
+              <li><strong>WireGuard VPN</strong> : tunnels modernes légers et rapides (client et site-à-site).</li>
+              <li><strong>OpenVPN</strong> : VPN SSL/TLS flexible pour télétravailleurs et interconnexion de sites.</li>
+              <li><strong>IPsec VPN</strong> : tunnels standards pour équipements tiers.</li>
+              <li><strong>Tunnel VPN</strong> : routage sélectif vers un tunnel VPN externe.</li>
+              <li><strong>Captive Portal &amp; Directory Connector</strong> : authentification portail invité (locale, LDAP/AD, RADIUS).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="differences">
+      <div class="container">
+        <h2>Ce qui est remplacé ou retiré</h2>
+        <p class="section-lead">
+          Par rapport à l'offre commerciale Arista Edge Threat Management / NG Firewall,
+          tous les composants propriétaires, cloud ou payants ont été retirés ou remplacés.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Élément</th>
+                <th>Statut dans NGFW Community</th>
+                <th>Remplacement libre / Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ETM Dashboard / Command Center (<code>untangle-pyconnector</code>)</td>
+                <td><span class="status-no">Retiré</span></td>
+                <td>Administration 100 % locale sur la passerelle (HTTP 80 / HTTPS 443).</td>
+              </tr>
+              <tr>
+                <td>Licences commerciales &amp; activation cloud</td>
+                <td><span class="status-no">Retiré</span></td>
+                <td>Enregistrement local simulé, aucun appel serveur Arista/Untangle.</td>
+              </tr>
+              <tr>
+                <td><code>untangle-password-manager</code> (binaire Go fermé)</td>
+                <td><span class="status-ok">Remplacé</span></td>
+                <td>Outil Go libre (AES-256-GCM, clé locale <code>/etc/untangle/password-manager.key</code>).</td>
+              </tr>
+              <tr>
+                <td>Web Filter BrightCloud / recatégorisation cloud</td>
+                <td><span class="status-ok">Remplacé</span></td>
+                <td><code>CommunityCategoryDb</code> local (UT1, IPFire DBL, Wikidata).</td>
+              </tr>
+              <tr>
+                <td>Classifieur applicatif propriétaire (<code>classd</code>)</td>
+                <td><span class="status-ok">Remplacé</span></td>
+                <td><code>untangle-classd-ndpi</code> basé sur nDPI 6.0 libre.</td>
+              </tr>
+              <tr>
+                <td>Antivirus Bitdefender / Threat Prevention ScoutIQ</td>
+                <td><span class="status-ok">Remplacé</span></td>
+                <td>Bases locales libres (ClamAV, <code>CommunityThreatDb</code>).</td>
+              </tr>
+              <tr>
+                <td>Interface <code>untangle-vue-ui</code></td>
+                <td><span class="status-no">Retiré</span></td>
+                <td>Interface d'administration ExtJS classique conservée.</td>
+              </tr>
+              <tr>
+                <td>Live Support cloud &amp; appliances matérielles Arista</td>
+                <td><span class="status-no">Non fourni</span></td>
+                <td>Déploiement sur PC/serveur x86-64 ou hyperviseur (Hyper-V, KVM, VMware).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="telecharger">
+      <div class="container">
+        <h2>Téléchargement</h2>
+        <p class="section-lead">
+          L'image ISO d'installation hors-ligne (<code>ngfw-community-trixie-amd64.iso</code>, ~1,51 Gio)
+          est publiée via <strong>GitHub Releases</strong> (hors Git/Pages).
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Image ISO amd64</h3>
+            <p>Installation automatisée Debian 13 (Trixie) avec dépôt local de 944 paquets, noyau Linux 6.12, mode kiosk XFCE et prise en charge <code>hyperv-daemons</code>.</p>
+            <a class="btn btn-primary" href="https://github.com/SirTerrific/ngfw-community-site/releases" target="_blank" rel="noopener">Voir les Releases</a>
+          </div>
+          <div class="card">
+            <h3>Dépôts sources du fork</h3>
+            <ul>
+              <li><a href="https://github.com/SirTerrific/untangle-community-src" target="_blank" rel="noopener">untangle-community-src</a> — UVM, servlets et applications (<code>fork/trixie</code>)</li>
+              <li><a href="https://github.com/SirTerrific/untangle-community-pkgs" target="_blank" rel="noopener">untangle-community-pkgs</a> — packaging Debian, kiosk, Go, ISO (<code>fork/trixie</code>)</li>
+              <li><a href="https://github.com/SirTerrific/untangle-community-recovered" target="_blank" rel="noopener">untangle-community-recovered</a> — sources Python <code>sync-settings</code> (<code>master</code>)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>NGFW Community · Projet libre et non commercial sous licence GPLv2.</span>
+      <span>Non affilié à Arista Networks, Inc. ou Untangle.</span>
+    </div>
+  </footer>
+</body>
+</html>
