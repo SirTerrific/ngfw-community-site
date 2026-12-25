@@ -19,7 +19,7 @@
         <a href="index.html#applications">Applications</a>
         <a href="index.html#differences">Fork libre</a>
         <a class="active" href="docs.html">Documentation</a>
-        <a class="btn btn-primary" href="index.html#telecharger">Télécharger l'ISO</a>
+        <a class="btn btn-primary" href="index.html#etat">État du projet</a>
       </nav>
     </div>
   </header>
@@ -44,6 +44,7 @@
 
     <section id="installation">
       <h2>1. Installation et premier démarrage</h2>
+      <div class="callout"><strong>En développement :</strong> aucune ISO n'est encore publiée. Cette page décrit le fonctionnement prévu, qui peut changer.</div>
       <div class="grid-2">
         <div class="card">
           <h3>Prérequis matériels / VM</h3>
@@ -57,7 +58,7 @@
         <div class="card">
           <h3>Assistant de configuration &amp; Kiosk</h3>
           <ul>
-            <li>L'ISO s'installe hors-ligne à partir des 944 paquets embarqués dans <code>/cdrom/ngfw-repo</code>.</li>
+            <li>L'ISO s'installe hors-ligne à partir des paquets embarqués dans <code>/cdrom/ngfw-repo</code>.</li>
             <li>Au 1<sup>er</sup> démarrage, le kiosk XFCE (thème sombre, politique Chromium sans invite de connexion) ouvre automatiquement <code>http://localhost/</code>.</li>
             <li>Accès web : <strong>HTTP 80</strong> et <strong>HTTPS 443</strong> (<code>/setup/welcome.do</code> puis <code>/admin/</code>).</li>
             <li>Par sécurité, le compte <code>root</code> reste verrouillé (<code>CHANGEME</code>) jusqu'à ce que l'assistant définisse le mot de passe administrateur.</li>
@@ -89,7 +90,7 @@
         </div>
         <div class="card">
           <h3>Threat Prevention &amp; Dynamic Blocklists</h3>
-          <p><code>CommunityThreatDb</code> maintient une base locale de réputation IP/domaines, complétée par le module Dynamic Blocklists pour bloquer des listes d'IP malveillantes.</p>
+          <p><code>CommunityThreatDb</code> maintient une base locale de réputation IP/domaines, alimentée chaque jour par des listes publiques (Spamhaus DROP, Feodo Tracker, CERT Polska, blocklist.de…) et complétée par le module Dynamic Blocklists pour bloquer des listes d'IP malveillantes.</p>
         </div>
       </div>
     </section>
@@ -104,6 +105,7 @@
             <li><strong>UT1</strong> (Université Toulouse Capitole)</li>
             <li><strong>IPFire DBL</strong> (licence CC BY-SA 4.0)</li>
             <li><strong>Wikidata</strong> (licence CC0)</li>
+              <li><strong>HaGeZi</strong> (GPL-3.0) et <strong>ShadowWhisperer</strong> (Unlicense)</li>
           </ul>
           <p><em>Web Monitor</em> journalise les accès sans blocage. La recatégorisation en ligne propriétaire n'existe pas.</p>
         </div>
@@ -163,7 +165,7 @@
         <ul>
           <li><strong>Blocage réseau</strong> : <code>UriManagerImpl</code> redirige tout domaine <code>arista.com</code>, <code>untangle.com</code> et <code>untangle.int</code> vers <code>http://127.0.0.1:9</code> ; le paquet <code>untangle-community-noarista</code> répond <code>NXDOMAIN</code> via <code>dnsmasq</code>.</li>
           <li><strong>Secrets locaux</strong> : <code>untangle-password-manager</code> (Go, AES-256-GCM) utilise une clé locale <code>/etc/untangle/password-manager.key</code> (mode <code>0600</code>).</li>
-          <li><strong>Restauration d'anciennes sauvegardes Arista</strong> : les champs chiffrés incompatibles (PPPoE, LDAP/AD, hôtes de test réseau) sont ignorés ou convertis proprement sans bloquer le démarrage de l'UVM.</li>
+          <li><strong>Restauration d'anciennes sauvegardes Arista</strong> : les champs chiffrés incompatibles (PPPoE, LDAP/AD, hôtes de test réseau) ne bloquent pas le démarrage de l'UVM, mais ces mots de passe sont à ressaisir.</li>
           <li><strong>Services hors-ligne</strong> : <code>clamav-freshclam-once.service</code> tolère l'absence de réseau au 1<sup>er</sup> démarrage, et <code>systemd-ssh-generator</code> est masqué pour éviter le bruit <code>AF_VSOCK</code> sur console Hyper-V.</li>
         </ul>
       </div>

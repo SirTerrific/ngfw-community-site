@@ -19,7 +19,7 @@
         <a href="#applications">Applications</a>
         <a href="#differences">Fork libre</a>
         <a href="docs.html">Documentation</a>
-        <a class="btn btn-primary" href="#telecharger">Télécharger l'ISO</a>
+        <a class="btn btn-primary" href="#etat">État du projet</a>
       </nav>
     </div>
   </header>
@@ -27,22 +27,21 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="badge">GPLv2 · Debian 13 (Trixie) · 100 % local</span>
+        <span class="badge">En développement · GPLv2 · Debian 13 (Trixie)</span>
         <h1>Le pare-feu réseau modulaire, libre et sans dépendance cloud</h1>
         <p>
           <strong>NGFW Community</strong> reprend l'architecture à applications modulaires d'Untangle / NG Firewall
           sur Debian 13 (Trixie). Toutes les fonctions de sécurité, filtrage, routage, VPN et rapports
-          tournent localement — sans compte Arista, sans licence commerciale et sans télémétrie.
+          tournent sur la passerelle, sans compte Arista ni licence commerciale. Le projet est en développement : rien n'est encore à télécharger.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#telecharger">Télécharger l'ISO amd64</a>
+          <a class="btn btn-primary" href="#etat">Où en est le projet</a>
           <a class="btn btn-secondary" href="docs.html">Lire la documentation</a>
-          <a class="btn btn-secondary" href="https://github.com/SirTerrific/untangle-community-src" target="_blank" rel="noopener">Code source (GitHub)</a>
         </div>
         <div class="hero-meta">
           <span>Architecture : <code>amd64</code></span>
           <span>Noyau : <code>Linux 6.12</code></span>
-          <span>Installation hors-ligne : <code>~1,51 Gio</code> (944 paquets)</span>
+          <span>ISO et sources : <code>pas encore publiées</code></span>
         </div>
       </div>
     </section>
@@ -90,7 +89,7 @@
               <li><strong>Firewall</strong> : filtrage d'état couche 3/4 (Pass, Block, Flag).</li>
               <li><strong>Intrusion Prevention (IPS)</strong> : moteur <strong>Suricata</strong> avec règles libres <em>Emerging Threats Open</em>, OISF TrafficID, Stamus et tgreen.</li>
               <li><strong>Virus Blocker</strong> : analyse antivirus des flux HTTP, FTP, SMTP et POP3 (moteur libre ClamAV).</li>
-              <li><strong>Threat Prevention</strong> : réputation IP/domaines locale (<code>CommunityThreatDb</code>).</li>
+              <li><strong>Threat Prevention</strong> : réputation IP/domaines locale (<code>CommunityThreatDb</code>), à partir de listes publiques mises à jour chaque jour.</li>
               <li><strong>Phish Blocker</strong> : filtrage anti-hameçonnage sur le courrier.</li>
               <li><strong>Dynamic Blocklists</strong> : blocage automatique à partir de listes IP dynamiques.</li>
             </ul>
@@ -100,7 +99,7 @@
             <span class="cat-tag">Filter · Contrôle de contenu</span>
             <h3>Filtrage web, applicatif et messagerie</h3>
             <ul>
-              <li><strong>Web Filter</strong> : catégorisation locale (<code>CommunityCategoryDb</code>) via <strong>UT1</strong>, <strong>IPFire DBL</strong> (CC BY-SA 4.0) et <strong>Wikidata</strong> (CC0).</li>
+              <li><strong>Web Filter</strong> : catégorisation locale (<code>CommunityCategoryDb</code>) via <strong>UT1</strong>, <strong>IPFire DBL</strong> (CC BY-SA 4.0) et <strong>Wikidata</strong> (CC0), HaGeZi et ShadowWhisperer. Listes livrées avec le système, puis mises à jour chaque jour.</li>
               <li><strong>Web Monitor</strong> : journalisation passive du trafic web sans blocage.</li>
               <li><strong>Application Control &amp; Lite</strong> : identification couche 7 via le classifieur libre <strong>nDPI 6.0</strong> (<code>untangle-classd-ndpi</code>).</li>
               <li><strong>SSL Inspector</strong> : déchiffrement TLS contrôlé pour permettre l'inspection en aval.</li>
@@ -141,7 +140,7 @@
         <h2>Ce qui est remplacé ou retiré</h2>
         <p class="section-lead">
           Par rapport à l'offre commerciale Arista Edge Threat Management / NG Firewall,
-          tous les composants propriétaires, cloud ou payants ont été retirés ou remplacés.
+          les services cloud, les licences et les listes payantes ont été retirés ou remplacés.
         </p>
         <div class="table-wrap">
           <table>
@@ -171,12 +170,12 @@
               <tr>
                 <td>Web Filter BrightCloud / recatégorisation cloud</td>
                 <td><span class="status-ok">Remplacé</span></td>
-                <td><code>CommunityCategoryDb</code> local (UT1, IPFire DBL, Wikidata).</td>
+                <td><code>CommunityCategoryDb</code> local (UT1, IPFire DBL, Wikidata, HaGeZi, ShadowWhisperer).</td>
               </tr>
               <tr>
                 <td>Classifieur applicatif propriétaire (<code>classd</code>)</td>
                 <td><span class="status-ok">Remplacé</span></td>
-                <td><code>untangle-classd-ndpi</code> basé sur nDPI 6.0 libre.</td>
+                <td><code>untangle-classd-ndpi</code> basé sur nDPI 6.0 libre, complété par OpenAppID. Environ 600 anciennes applications restent sans équivalent.</td>
               </tr>
               <tr>
                 <td>Antivirus Bitdefender / Threat Prevention ScoutIQ</td>
@@ -199,25 +198,37 @@
       </div>
     </section>
 
-    <section id="telecharger">
+    <section id="etat">
       <div class="container">
-        <h2>Téléchargement</h2>
+        <h2>État du projet</h2>
         <p class="section-lead">
-          L'image ISO d'installation hors-ligne (<code>ngfw-community-trixie-amd64.iso</code>, ~1,51 Gio)
-          est publiée via <strong>GitHub Releases</strong> (hors Git/Pages).
+          NGFW Community est en développement. Aucune ISO et aucun code source ne sont encore publiés.
+          Aucune date n'est annoncée.
         </p>
         <div class="grid-2">
           <div class="card">
-            <h3>Image ISO amd64</h3>
-            <p>Installation automatisée Debian 13 (Trixie) avec dépôt local de 944 paquets, noyau Linux 6.12, mode kiosk XFCE et prise en charge <code>hyperv-daemons</code>.</p>
-            <a class="btn btn-primary" href="https://github.com/SirTerrific/ngfw-community-site/releases" target="_blank" rel="noopener">Voir les Releases</a>
+            <h3>Fait, testé en machine virtuelle</h3>
+            <ul>
+              <li>Passage à Debian 13 (Trixie), sans serveur Arista.</li>
+              <li>Listes libres pour Web Filter, Threat Prevention, IPS et antivirus.</li>
+              <li>Interface d'administration traduite en français (quelques éléments restent en anglais).</li>
+              <li>Inspection HTTPS : réponses perdues à la fermeture des connexions corrigées (décembre 2026).</li>
+            </ul>
           </div>
           <div class="card">
-            <h3>Dépôts sources du fork</h3>
+            <h3>Pas encore disponible</h3>
             <ul>
-              <li><a href="https://github.com/SirTerrific/untangle-community-src" target="_blank" rel="noopener">untangle-community-src</a> — UVM, servlets et applications (<code>fork/trixie</code>)</li>
-              <li><a href="https://github.com/SirTerrific/untangle-community-pkgs" target="_blank" rel="noopener">untangle-community-pkgs</a> — packaging Debian, kiosk, Go, ISO (<code>fork/trixie</code>)</li>
-              <li><a href="https://github.com/SirTerrific/untangle-community-recovered" target="_blank" rel="noopener">untangle-community-recovered</a> — sources Python <code>sync-settings</code> (<code>master</code>)</li>
+              <li>Image ISO d'installation.</li>
+              <li>Code source : les dépôts sont encore privés.</li>
+              <li>Essais avec un parc de vrais navigateurs et en production.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Ce qui disparaît avec le cloud Arista</h3>
+            <ul>
+              <li>Analyse antivirus et scores anti-spam dans le cloud.</li>
+              <li>Sauvegarde de la configuration dans le cloud et Command Center.</li>
+              <li>L'antivirus local (ClamAV) reste disponible.</li>
             </ul>
           </div>
         </div>
