@@ -58,7 +58,7 @@
           <div class="card">
             <span class="cat-tag">Passerelle</span>
             <h3>Inspection par pipeline virtuel</h3>
-            <p>Les modules s'enchaînent sur une même session (Firewall, IPS, Web Filter, Application Control, SSL Inspector) sans doubler le routage.</p>
+            <p>Les modules s'enchaînent sur une même session (Firewall, Web Filter, Application Control, SSL Inspector) sans doubler le routage. L'IPS (Suricata) analyse le trafic en amont.</p>
           </div>
           <div class="card">
             <span class="cat-tag">Administration</span>
@@ -88,7 +88,7 @@
             <ul>
               <li><strong>Firewall</strong> : filtrage d'état couche 3/4 (Pass, Block, Flag).</li>
               <li><strong>Intrusion Prevention (IPS)</strong> : moteur <strong>Suricata</strong> avec règles libres <em>Emerging Threats Open</em>, OISF TrafficID, Stamus et tgreen.</li>
-              <li><strong>Virus Blocker</strong> : analyse antivirus des flux HTTP, FTP, SMTP et POP3 (moteur libre ClamAV).</li>
+              <li><strong>Virus Blocker</strong> : analyse antivirus des flux HTTP, FTP et SMTP (moteur libre ClamAV).</li>
               <li><strong>Threat Prevention</strong> : réputation IP/domaines locale (<code>CommunityThreatDb</code>), à partir de listes publiques mises à jour chaque jour.</li>
               <li><strong>Phish Blocker</strong> : filtrage anti-hameçonnage sur le courrier.</li>
               <li><strong>Dynamic Blocklists</strong> : blocage automatique à partir de listes IP dynamiques.</li>
@@ -101,7 +101,7 @@
             <ul>
               <li><strong>Web Filter</strong> : catégorisation locale (<code>CommunityCategoryDb</code>) via <strong>UT1</strong>, <strong>IPFire DBL</strong> (CC BY-SA 4.0) et <strong>Wikidata</strong> (CC0), HaGeZi et ShadowWhisperer. Listes livrées avec le système, puis mises à jour chaque jour.</li>
               <li><strong>Web Monitor</strong> : journalisation passive du trafic web sans blocage.</li>
-              <li><strong>Application Control &amp; Lite</strong> : identification couche 7 via le classifieur libre <strong>nDPI 6.0</strong> (<code>untangle-classd-ndpi</code>).</li>
+              <li><strong>Application Control</strong> : identification couche 7 via le classifieur libre <strong>nDPI 6.0</strong> (<code>untangle-classd-ndpi</code>). La version Lite utilise des signatures.</li>
               <li><strong>SSL Inspector</strong> : déchiffrement TLS contrôlé pour permettre l'inspection en aval.</li>
               <li><strong>Spam Blocker</strong> : filtrage anti-spam de passerelle.</li>
               <li><strong>Ad Blocker</strong> : blocage des publicités et malvertising.</li>
@@ -114,7 +114,7 @@
             <ul>
               <li><strong>Bandwidth Control</strong> : priorisation QoS des flux critiques (VoIP, visioconférence, métier).</li>
               <li><strong>WAN Balancer</strong> : répartition de charge sur plusieurs liaisons Internet.</li>
-              <li><strong>WAN Failover</strong> : basculement automatique en cas de panne opérateur (test DNS <code>debian.org</code>).</li>
+              <li><strong>WAN Failover</strong> : basculement automatique en cas de panne opérateur (tests ping, ARP, DNS ou HTTP).</li>
               <li><strong>Web Cache</strong> : mise en cache HTTP locale pour économiser la bande passante.</li>
               <li><strong>Policy Manager &amp; Shield</strong> : politiques différenciées et protection contre les rafales/DoS.</li>
             </ul>
@@ -190,7 +190,7 @@
               <tr>
                 <td>Live Support cloud &amp; appliances matérielles Arista</td>
                 <td><span class="status-no">Non fourni</span></td>
-                <td>Déploiement sur PC/serveur x86-64 ou hyperviseur (Hyper-V, KVM, VMware).</td>
+                <td>Déploiement sur PC/serveur x86-64 ou hyperviseur (testé sous Hyper-V et QEMU/KVM).</td>
               </tr>
             </tbody>
           </table>

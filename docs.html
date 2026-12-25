@@ -51,23 +51,23 @@
           <ul>
             <li><strong>Architecture</strong> : x86-64 (<code>amd64</code>).</li>
             <li><strong>Interfaces réseau</strong> : 2 minimum recommandées (WAN + LAN).</li>
-            <li><strong>Mémoire / Disque</strong> : 4 Go RAM recommandés (3 Go minimum testé sous Hyper-V), 20 Go disque.</li>
-            <li><strong>Hyperviseurs</strong> : Hyper-V Gen 2 (Secure Boot désactivé, <code>hyperv-daemons</code> inclus dans l'ISO), KVM/Proxmox, VMware.</li>
+            <li><strong>Mémoire / Disque</strong> : 4 Go de RAM recommandés (essais avec 3 et 4 Go). Disque : essais avec 40 Go sous Hyper-V, environ 5 Go occupés après l'installation.</li>
+            <li><strong>Hyperviseurs</strong> : testé sous Hyper-V (génération 2 : Secure Boot désactivé ; <code>hyperv-daemons</code> inclus dans l'ISO) et QEMU/KVM. Proxmox et VMware : pas encore testés.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Assistant de configuration &amp; Kiosk</h3>
           <ul>
             <li>L'ISO s'installe hors-ligne à partir des paquets embarqués dans <code>/cdrom/ngfw-repo</code>.</li>
-            <li>Au 1<sup>er</sup> démarrage, le kiosk XFCE (thème sombre, politique Chromium sans invite de connexion) ouvre automatiquement <code>http://localhost/</code>.</li>
+            <li>Au 1<sup>er</sup> démarrage, le kiosk XFCE (Chromium sans invite de connexion) ouvre automatiquement <code>http://localhost/</code>.</li>
             <li>Accès web : <strong>HTTP 80</strong> et <strong>HTTPS 443</strong> (<code>/setup/welcome.do</code> puis <code>/admin/</code>).</li>
             <li>Par sécurité, le compte <code>root</code> reste verrouillé (<code>CHANGEME</code>) jusqu'à ce que l'assistant définisse le mot de passe administrateur.</li>
           </ul>
         </div>
       </div>
       <div class="callout">
-        <strong>Mises à jour Debian :</strong> une fois installé, le système pointe vers les dépôts officiels
-        <code>deb.debian.org</code> (<code>trixie</code>, <code>trixie-updates</code>, <code>trixie-security</code> et
+        <strong>Mises à jour Debian :</strong> une fois installé, le système pointe vers les dépôts officiels de Debian,
+        <code>deb.debian.org</code> et <code>security.debian.org</code> (<code>trixie</code>, <code>trixie-updates</code>, <code>trixie-security</code> et
         <code>trixie-backports</code> pour <code>libapache2-mod-python</code>). Aucun dépôt Arista n'est configuré.
       </div>
     </section>
@@ -86,7 +86,7 @@
         </div>
         <div class="card">
           <h3>Virus Blocker &amp; Phish Blocker</h3>
-          <p>Analyse antivirale et anti-hameçonnage des flux supportés (HTTP, FTP, SMTP, POP3) sans moteur commercial Bitdefender.</p>
+          <p>Virus Blocker analyse les flux HTTP, FTP et SMTP avec ClamAV, sans moteur commercial Bitdefender. Phish Blocker filtre l'hameçonnage dans le courrier SMTP.</p>
         </div>
         <div class="card">
           <h3>Threat Prevention &amp; Dynamic Blocklists</h3>
@@ -111,8 +111,8 @@
         </div>
         <div class="card">
           <h3>Application Control &amp; SSL Inspector</h3>
-          <p><strong>Application Control</strong> s'appuie sur le classifieur libre <code>untangle-classd-ndpi</code> (<strong>nDPI 6.0</strong>) pour identifier, journaliser, limiter ou bloquer les applications indépendamment du port.</p>
-          <p><strong>SSL Inspector</strong> déchiffre le trafic TLS selon vos règles et votre certificat racine afin d'alimenter Web Filter, IPS et Virus Blocker.</p>
+          <p><strong>Application Control</strong> s'appuie sur le classifieur libre <code>untangle-classd-ndpi</code> (<strong>nDPI 6.0</strong>) pour identifier, journaliser ou bloquer les applications indépendamment du port. <strong>Application Control Lite</strong> utilise des signatures (expressions régulières).</p>
+          <p><strong>SSL Inspector</strong> déchiffre le trafic TLS selon vos règles et votre certificat racine afin d'alimenter Web Filter et Virus Blocker. L'IPS analyse le trafic avant ce déchiffrement : il ne voit pas le contenu HTTPS.</p>
         </div>
         <div class="card">
           <h3>Spam Blocker &amp; Ad Blocker</h3>
@@ -130,11 +130,11 @@
         </div>
         <div class="card">
           <h3>WAN Balancer &amp; Failover</h3>
-          <p>Agrégation et basculement automatique entre plusieurs liens Internet. Les tests de connectivité par défaut utilisent <code>debian.org</code> au lieu des hôtes Arista.</p>
+          <p>Agrégation et basculement automatique entre plusieurs liens Internet. WAN Failover teste chaque lien par ping, ARP, DNS ou HTTP. Le test de connectivité du système utilise <code>debian.org</code> au lieu des hôtes Arista.</p>
         </div>
         <div class="card">
           <h3>Web Cache, Policy Manager &amp; Shield</h3>
-          <p>Cache HTTP local, politiques par utilisateur/groupe/sous-réseau et module Shield de protection contre les rafales de paquets.</p>
+          <p>Cache HTTP local, politiques par utilisateur/groupe/sous-réseau et module Shield de protection contre les rafales de connexions.</p>
         </div>
       </div>
     </section>
@@ -163,7 +163,7 @@
       <div class="card">
         <h3>Coupure Arista et gestion des secrets</h3>
         <ul>
-          <li><strong>Blocage réseau</strong> : <code>UriManagerImpl</code> redirige tout domaine <code>arista.com</code>, <code>untangle.com</code> et <code>untangle.int</code> vers <code>http://127.0.0.1:9</code> ; le paquet <code>untangle-community-noarista</code> répond <code>NXDOMAIN</code> via <code>dnsmasq</code>.</li>
+          <li><strong>Blocage réseau</strong> : <code>UriManagerImpl</code> redirige tout domaine <code>arista.com</code>, <code>untangle.com</code> et <code>untangle.int</code> vers <code>http://127.0.0.1:9</code> ; le paquet <code>untangle-community-noarista</code> répond <code>NXDOMAIN</code> via <code>dnsmasq</code> pour <code>edge.arista.com</code>, <code>untangle.com</code> et <code>untangle.int</code>.</li>
           <li><strong>Secrets locaux</strong> : <code>untangle-password-manager</code> (Go, AES-256-GCM) utilise une clé locale <code>/etc/untangle/password-manager.key</code> (mode <code>0600</code>).</li>
           <li><strong>Restauration d'anciennes sauvegardes Arista</strong> : les champs chiffrés incompatibles (PPPoE, LDAP/AD, hôtes de test réseau) ne bloquent pas le démarrage de l'UVM, mais ces mots de passe sont à ressaisir.</li>
           <li><strong>Services hors-ligne</strong> : <code>clamav-freshclam-once.service</code> tolère l'absence de réseau au 1<sup>er</sup> démarrage, et <code>systemd-ssh-generator</code> est masqué pour éviter le bruit <code>AF_VSOCK</code> sur console Hyper-V.</li>
