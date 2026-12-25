@@ -126,7 +126,7 @@
       <div class="grid">
         <div class="card">
           <h3>Bandwidth Control</h3>
-          <p>Gestion de la qualité de service (QoS) pour prioriser le trafic critique (voix, vidéo, ERP) et limiter les flux secondaires.</p>
+          <p>Gestion de la qualité de service (QoS) pour prioriser le trafic critique (voix, vidéo, ERP) et limiter les flux secondaires. La limite s'applique à l'envoi et à la réception. Si le NAT est désactivé sur la liaison Internet, le débit total reste limité, mais la priorité par règle ne s'applique pas en réception.</p>
         </div>
         <div class="card">
           <h3>WAN Balancer &amp; Failover</h3>
@@ -146,9 +146,9 @@
           <h3>WireGuard, OpenVPN, IPsec &amp; Tunnel VPN</h3>
           <ul>
             <li><strong>WireGuard VPN</strong> : tunnels modernes haute performance (clients et site-à-site).</li>
-            <li><strong>OpenVPN</strong> : accès distant SSL/TLS et interconnexion multi-sites.</li>
+            <li><strong>OpenVPN</strong> : accès distant SSL/TLS et interconnexion multi-sites. Le serveur redémarre quand le réseau exporté par un client change : les clients connectés sont alors coupés un instant.</li>
             <li><strong>IPsec VPN</strong> : interopérabilité standard avec des pare-feu tiers.</li>
-            <li><strong>Tunnel VPN</strong> : routage sélectif d'hôtes ou de réseaux via un tunnel externe.</li>
+            <li><strong>Tunnel VPN</strong> : routage sélectif d'hôtes ou de réseaux via un tunnel externe. Le marquage du trafic est reposé à chaque rechargement du pare-feu, tant que le tunnel est actif.</li>
           </ul>
         </div>
         <div class="card">
