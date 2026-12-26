@@ -87,7 +87,7 @@
             <h3>Protection de la passerelle</h3>
             <ul>
               <li><strong>Firewall</strong> : filtrage d'état couche 3/4 (Pass, Block, Flag).</li>
-              <li><strong>Intrusion Prevention (IPS)</strong> : moteur <strong>Suricata</strong> avec règles libres <em>Emerging Threats Open</em>, OISF TrafficID, Stamus et tgreen.</li>
+              <li><strong>Intrusion Prevention (IPS)</strong> : moteur <strong>Suricata</strong> avec règles libres <em>Emerging Threats Open</em>, OISF TrafficID, Stamus, tgreen et <strong>IPFire DBL</strong> (logiciels malveillants et hameçonnage).</li>
               <li><strong>Virus Blocker</strong> : analyse antivirus des flux HTTP, FTP et SMTP (moteur libre ClamAV).</li>
               <li><strong>Threat Prevention</strong> : réputation IP/domaines locale (<code>CommunityThreatDb</code>), à partir de listes publiques mises à jour chaque jour.</li>
               <li><strong>Phish Blocker</strong> : filtrage anti-hameçonnage sur le courrier.</li>
@@ -215,6 +215,8 @@
               <li>Inspection HTTPS : réponses perdues à la fermeture des connexions corrigées (décembre 2026).</li>
               <li>Tunnel VPN : le trafic dirigé vers un tunnel ne repasse plus par la liaison Internet normale quand les règles du pare-feu sont rechargées (décembre 2026).</li>
               <li>IPS : compatible avec les règles de Tunnel VPN et de WAN Balancer (décembre 2026).</li>
+              <li>IPS : Suricata 8 inspecte les deux sens des connexions, le DNS et QUIC (décembre 2026).</li>
+              <li>Certificats : une nouvelle installation crée une autorité racine au nom de NGFW Community (décembre 2026).</li>
               <li>Bandwidth Control : la limite de débit en réception fonctionne, y compris après un redémarrage (décembre 2026).</li>
               <li>OpenVPN : le serveur prend en compte tout changement de réseau exporté par un client (décembre 2026).</li>
             </ul>

@@ -81,7 +81,8 @@
         </div>
         <div class="card">
           <h3>Intrusion Prevention (IPS)</h3>
-          <p>Basé sur <strong>Suricata</strong>. Les règles sont récupérées par <code>intrusion-prevention-get-updates</code> depuis <strong>Emerging Threats Open</strong> (série alignée sur la version Suricata) et 3 sources libres supplémentaires : <code>oisf-trafficid</code>, <code>stamus</code> et <code>tgreen-hunting</code>.</p>
+          <p>Basé sur <strong>Suricata</strong>. Les règles sont récupérées par <code>intrusion-prevention-get-updates</code> depuis <strong>Emerging Threats Open</strong> (série alignée sur la version Suricata) et 4 sources libres supplémentaires : <code>oisf-trafficid</code>, <code>stamus</code>, <code>tgreen-hunting</code> et <code>ipfire-dbl</code>.</p>
+          <p><strong>IPFire DBL</strong> (CC BY-SA 4.0) signale les domaines de logiciels malveillants et de hameçonnage vus en DNS, HTTP, TLS et QUIC. Ces règles alertent ; pour bloquer, changez leur action dans l'application.</p>
           <p>Un témoin <code>last-ok.stamp</code> déclenche une alerte de fraîcheur si les signatures ont plus de 3 jours.</p>
         </div>
         <div class="card">
