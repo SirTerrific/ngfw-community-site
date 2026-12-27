@@ -101,7 +101,7 @@
             <ul>
               <li><strong>Web Filter</strong> : catégorisation locale (<code>CommunityCategoryDb</code>) via <strong>UT1</strong>, <strong>IPFire DBL</strong> (CC BY-SA 4.0) et <strong>Wikidata</strong> (CC0), HaGeZi et ShadowWhisperer. Listes livrées avec le système, puis mises à jour chaque jour.</li>
               <li><strong>Web Monitor</strong> : journalisation passive du trafic web sans blocage.</li>
-              <li><strong>Application Control</strong> : identification couche 7 via le classifieur libre <strong>nDPI 6.0</strong> (<code>untangle-classd-ndpi</code>). La version Lite utilise des signatures.</li>
+              <li><strong>Application Control</strong> : identification couche 7 via le classifieur libre <strong>nDPI 6.0</strong> (<code>untangle-classd-ndpi</code>).</li>
               <li><strong>SSL Inspector</strong> : déchiffrement TLS contrôlé pour permettre l'inspection en aval.</li>
               <li><strong>Spam Blocker</strong> : filtrage anti-spam de passerelle.</li>
               <li><strong>Ad Blocker</strong> : blocage des publicités et malvertising.</li>
@@ -210,7 +210,8 @@
             <h3>Fait, testé en machine virtuelle</h3>
             <ul>
               <li>Passage à Debian 13 (Trixie), sans serveur Arista.</li>
-              <li>Listes libres pour Web Filter, Threat Prevention, IPS et antivirus.</li>
+              <li>Listes libres pour Web Filter, Threat Prevention, IPS et antivirus, déjà présentes à l'installation, même sans Internet.</li>
+              <li>Choix des listes dans Config, Administration, « Protection Lists » : chaque liste facultative peut être retirée, avec sa licence affichée.</li>
               <li>Interface d'administration traduite en français (quelques éléments restent en anglais).</li>
               <li>Inspection HTTPS : réponses perdues à la fermeture des connexions corrigées (décembre 2026).</li>
               <li>Tunnel VPN : le trafic dirigé vers un tunnel ne repasse plus par la liaison Internet normale quand les règles du pare-feu sont rechargées (décembre 2026).</li>
